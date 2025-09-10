@@ -1,0 +1,165 @@
+<!doctype html>
+<html dir="rtl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+		
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+			@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+			
+			body {font-family: 'Tajawal', serif;}
+			[x-cloak] { display: none !important; }
+		</style>
+		<style type="text/tailwindcss">
+			@theme {
+				--color-clifford: #da373d;
+			}
+		</style>
+	</head>
+	<body id="app" class="bg-gray-50 flex flex-col justify-center mx-auto max-w-4xl mt-2 mb-10">
+		
+		<div class="mb-6">
+			<img class="mx-auto max-w-sm px-4" src="./images/logo.png" />
+		</div>
+		
+		<div class="mb-6">
+			<h3 class="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-blue-900 text-center">تقرير نتائج منهج القرآن الكريم حفظاً وتلاوةً</h3>
+		</div>
+		
+
+ 
+		<div class="w-3xl mx-auto max-w-sm min-w-[200px] relative mb-8 px-3">
+		  
+		  <div class="relative">
+			<input type="email" class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-md border border-slate-200 rounded-md pl-3 pr-20 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow" placeholder="أدخل رقم هوية الطالب" />
+			<button class="absolute right-1 top-1 rounded bg-slate-800 py-1 px-2.5 border border-transparent text-center text-md text-white transition-all shadow-sm hover:shadow focus:bg-slate-700 focus:shadow-none active:bg-slate-700 hover:bg-slate-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none cursor-pointer" type="button">
+			  تنفيذ
+			</button>
+		  </div>
+		</div>
+		
+		
+		<!-- desktop version  -->
+		
+		<div class="hidden px-3 invisible md:visible">
+		
+			
+			<div class="flex flex-col items-center justify-center mb-4 mt-5 space-y-2 md:space-y-none">
+				<h3 class="text-md md:text-lg text-gray-500 font-bold text-center">الطالب: عبدالرحمن عبدالوهاب خليل الرحمن الصديقي</h3>
+				<h3 class="text-md md:text-lg text-gray-500 font-bold text-center">الصف: الثاني المتوسط</h3>
+			</div>
+			
+			<div class="flex flex-col items-center md:flex-row justify-between space-y-2 md:space-y-none mb-2">
+				<div class="w-full max-w-sm min-w-[200px]">      
+					<div class="relative">
+						<select
+							class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-md border border-slate-200 rounded pl-3 pr-8 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-400 shadow-sm focus:shadow-md appearance-none cursor-pointer">
+							<option value="" disabled selected>اختر الفصل الدراسي</option>
+							<option value="1">الأول</option>
+							<option value="2">الثاني</option>
+						</select>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="h-5 w-5 ml-1 absolute top-2.5 right-2.5 text-slate-700">
+						  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+						</svg>
+					</div>
+				</div>
+				<div class="w-full max-w-sm min-w-[200px]">      
+					<div class="relative">
+						<select
+							class="w-full bg-transparent placeholder:text-slate-400 text-slate-700 text-md border border-slate-200 rounded pl-3 pr-8 py-2 transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-400 shadow-sm focus:shadow-md appearance-none cursor-pointer">
+							<option value="" disabled selected>اختر المقرر</option>
+							<option value="1">الحفظ</option>
+							<option value="2">التلاوة</option>
+						</select>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="h-5 w-5 ml-1 absolute top-2.5 right-2.5 text-slate-700">
+						  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+						</svg>
+					</div>
+				</div>
+			</div>
+			
+			<div>
+				<table class="min-w-full">
+					<thead class="border-y border-y-gray-300 bg-gray-50">
+						<tr>
+							<th scope="col" class="px-6 py-2 text-center md:text-right text-md font-medium text-gray-900">السورة</th>
+							<th scope="col" class="px-6 py-2 text-center md:text-right text-md font-medium text-gray-900">الآية</th>
+							<th scope="col" class="px-6 py-2 text-center md:text-right text-md font-medium text-gray-900">الدرجة</th>
+							<th scope="col" class="px-6 py-2 text-center md:text-right text-md font-medium text-gray-900">ملاحظات</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="odd:bg-white even:bg-gray-100">
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">النازعات</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">1-15</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">منجز</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">دائما مشارك ومتفاعل في الصف</td>
+						</tr>
+						<tr class="odd:bg-white even:bg-gray-100">
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">النازعات</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">1-15</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">منجز</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">مؤذب ومتميز</td>
+						</tr>
+						<tr class="odd:bg-white even:bg-gray-100">
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">النازعات</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">1-15</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">غير منجز</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">لا يحضر للدرس جيداً</td>
+						</tr>
+						<tr class="odd:bg-white even:bg-gray-100">
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">النازعات</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">1-15</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">غير منجز</td>
+							<td class="px-6 py-2 text-sm md:text-md text-gray-600">كثر الحركة في الصف ومشاكس</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+		
+		<script src="https://cdn.rawgit.com/Keyang/node-csvtojson/d41f44aa/browser/csvtojson.min.js"></script>
+		<script>
+			const { createApp, ref, onMounted } = Vue;
+			createApp({
+				setup() {
+					
+					const sheetId = "1PzimoRuiKbz4NS_P3dNdX0zrPtBJwy2oM51bNtbP5O0";
+					const sheetMem = "Memodb";
+					const sheetRci = "Recitdb";
+					const sheetMemURL = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${sheetMem}`;
+					const sheetRciURL = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${sheetRci}`;
+					
+					const memData = ref([]);
+					
+					onMounted(() => {
+						fetchMem();
+						
+					});
+					
+					const fetchMem = () => {
+            fetch(sheetMemURL)
+            .then(result=>result.text())
+            .then(function(csvText) {
+              return csv().fromString(csvText);
+              }).then(function(csv) {
+                memData.value = csv;
+                console.log(emData.value[0])
+              })
+            
+          };
+					
+					
+					return {
+						memData,
+					};
+				},
+			}).mount('#app');
+		</script>
+	</body>
+</html>
