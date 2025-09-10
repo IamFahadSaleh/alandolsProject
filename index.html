@@ -143,14 +143,14 @@
 					});
 					
 					const fetchMem = () => {
-            fetch(sheetMemURL)
-            .then(result=>result.text())
-            .then(function(csvText) {
-              return csv().fromString(csvText);
-              }).then(function(csv) {
-                memData.value = csv;
-                console.log(emData.value[0])
-              })
+		            fetch(sheetMemURL)
+		            .then(result=>result.text())
+		            .then(function(csvText) {
+		              return csv().fromString(csvText);
+		              }).then(function(csv) {
+		                memData.value = csv;
+		                console.log(csv)
+		              })
             
           };
 					
@@ -163,3 +163,4 @@
 		</script>
 	</body>
 </html>
+
